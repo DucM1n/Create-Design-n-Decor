@@ -66,8 +66,8 @@ import com.mangomilk.design_decor.blocks.screws.ScrewBlock;
 import com.mangomilk.design_decor.blocks.screws.ScrewGenerator;
 import com.mangomilk.design_decor.blocks.stepped_lever.SteppedLeverBlock;
 import com.simibubi.create.AllTags;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
-import com.simibubi.create.content.kinetics.BlockStressDefaults;
 import com.simibubi.create.content.kinetics.simpleRelays.BracketedKineticBlockModel;
 import com.simibubi.create.foundation.block.ItemUseOverrides;
 import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
@@ -79,6 +79,7 @@ import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.nullness.NonNullUnaryOperator;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.renderer.RenderType;
@@ -108,6 +109,14 @@ import net.minecraft.world.level.material.MapColor;
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class CDDBlocks {
+    private static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setImpact(double impact) {
+        return b -> b.onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> impact));
+    }
+
+    private static <B extends Block, P> NonNullUnaryOperator<BlockBuilder<B, P>> setNoImpact() {
+        return setImpact(0);
+    }
+
     //LAMPS
     public static final BlockEntry<LampBlock> BRASS_LAMP = REGISTRATE.block("brass_lamp", LampBlock::new)
             .initialProperties(SharedProperties::copperMetal)
@@ -289,7 +298,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
-                    .transform(BlockStressDefaults.setNoImpact())
+                    .transform(setNoImpact())
                     .blockstate(BlockStateGen.axisBlockProvider(false))
                     .onRegister(CreateRegistrate.blockModel(() -> BracketedKineticBlockModel::new))
                     .item(IndustrialGearBlockItem::new)
@@ -304,7 +313,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
                     .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
                     .transform(pickaxeOnly())
-                    .transform(BlockStressDefaults.setNoImpact())
+                    .transform(setNoImpact())
                     .blockstate(BlockStateGen.axisBlockProvider(false))
                     .onRegister(CreateRegistrate.blockModel(() -> BracketedKineticBlockModel::new))
                     .item(IndustrialGearBlockItem::new)
@@ -969,7 +978,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Granite Crushing Wheel")
@@ -982,7 +991,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Diorite Crushing Wheel")
@@ -997,7 +1006,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Limestone Crushing Wheel")
@@ -1011,7 +1020,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Ochrum Crushing Wheel")
@@ -1025,7 +1034,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Scorchia Crushing Wheel")
@@ -1039,7 +1048,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Scoria Crushing Wheel")
@@ -1052,7 +1061,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Tuff Crushing Wheel")
@@ -1066,7 +1075,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Veridium Crushing Wheel")
@@ -1079,7 +1088,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Dripstone Crushing Wheel")
@@ -1092,7 +1101,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Deepslate Crushing Wheel")
@@ -1106,7 +1115,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Crimsite Crushing Wheel")
@@ -1119,7 +1128,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Calcite Crushing Wheel")
@@ -1133,7 +1142,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> BlockStateGen.axisBlock(c, p, s -> AssetLookup.partialBaseModel(c, p)))
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .transform(BlockStressDefaults.setImpact(8.0))
+                    .transform(setImpact(8.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Asurine Crushing Wheel")
@@ -1145,7 +1154,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Granite Millstone")
@@ -1156,7 +1165,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Diorite Millstone")
@@ -1168,7 +1177,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.SAND))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Limestone Millstone")
@@ -1180,7 +1189,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Ochrum Millstone")
@@ -1192,7 +1201,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.TERRACOTTA_GRAY))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Scorchia Millstone")
@@ -1204,7 +1213,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.COLOR_BROWN))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Scoria Millstone")
@@ -1215,7 +1224,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Tuff Millstone")
@@ -1227,7 +1236,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.WARPED_NYLIUM))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Veridium Millstone")
@@ -1238,7 +1247,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Dripstone Millstone")
@@ -1249,7 +1258,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Deepslate Millstone")
@@ -1261,7 +1270,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.COLOR_RED))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Crimsite Millstone")
@@ -1272,7 +1281,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.destroyTime(1.25f))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Calcite Millstone")
@@ -1284,7 +1293,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .properties(p -> p.mapColor(MapColor.COLOR_BLUE))
                     .transform(pickaxeOnly())
                     .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
-                    .transform(BlockStressDefaults.setImpact(4.0))
+                    .transform(setImpact(4.0))
                     .item()
                     .transform(customItemModel())
                     .lang("Asurine Millstone")
@@ -1622,7 +1631,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
             .initialProperties(SharedProperties::softMetal)
             .properties(BlockBehaviour.Properties::noOcclusion)
             .transform(axeOrPickaxe())
-            .transform(BlockStressDefaults.setNoImpact())
+            .transform(setNoImpact())
             .blockstate((c, p) -> p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
             .item()
             .transform(customItemModel())
@@ -2235,7 +2244,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                 .recipe((c, p) -> p.stonecutting(DataIngredient.tag(AllTags.forgeItemTag("ingots/iron")), RecipeCategory.MISC, c::get, 4))
 
                 .tag(BlockTags.NEEDS_STONE_TOOL)
-                .transform(tagBlockAndItem(name))
+                .transform(tagBlockAndItem(AllTags.forgeBlockTag(name), AllTags.forgeItemTag(name)))
                 .build()
                 .lang(nameUpperCase)
                 .register();

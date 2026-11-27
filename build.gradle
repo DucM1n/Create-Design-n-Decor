@@ -2,8 +2,7 @@
 //file:noinspection GroovyAccessibility
 //file:noinspection GradlePackageVersionRange
 plugins {
-	id "fabric-loom" version "1.5.+"
-	id "io.github.p03w.machete" version "1.+" // automatic jar compressing on build
+	id "fabric-loom" version "1.10.5"
 	id "maven-publish"
 }
 
@@ -31,6 +30,8 @@ repositories {
 	maven { url = "https://maven.jamieswhiteshirt.com/libs-release" } // Reach Entity Attributes
 	maven { url = "https://jitpack.io/" } // Mixin Extras, Fabric ASM
 	maven { url = "https://maven.tterrag.com/" } // Flywheel
+	maven { url = "https://maven.createmod.net" } // Flywheel 1.0, Ponder
+	maven { url = "https://maven.cafeteria.dev/releases" }
 }
 
 configurations.configureEach {
@@ -42,11 +43,7 @@ configurations.configureEach {
 dependencies {
 	// Setup
 	minecraft("com.mojang:minecraft:${minecraft_version}")
-	mappings(loom.layered {
-		it.mappings("org.quiltmc:quilt-mappings:${minecraft_version}+build.${qm_version}:intermediary-v2")
-		it.parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
-		it.officialMojangMappings { nameSyntheticMembers = false }
-	})
+	mappings(loom.officialMojangMappings())
 	modImplementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
 
 	// dependencies
@@ -103,7 +100,7 @@ processResources {
 			"version", version,
 			"fabric_loader_version", fabric_loader_version,
 			"fabric_api_version", fabric_api_version,
-			"create_version", create_version,
+			"create_min_version", create_min_version,
 			"minecraft_version", minecraft_version
 	)
 
@@ -114,13 +111,9 @@ processResources {
 	}
 }
 
-machete {
-	// disable machete locally for faster builds
-	enabled = buildNumber != null
-}
-
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = Integer.parseInt(sourceCompatibility)
+	it.options.encoding = "UTF-8"
+	it.options.release = Integer.parseInt(sourceCompatibility.toString())
 }
 
 java {

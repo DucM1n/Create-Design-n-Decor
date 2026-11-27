@@ -10,12 +10,12 @@ import com.simibubi.create.foundation.damageTypes.CreateDamageSources;
 import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.foundation.sound.SoundScapes;
 import com.simibubi.create.foundation.sound.SoundScapes.AmbienceGroup;
-import com.simibubi.create.foundation.utility.NBTHelper;
-import com.simibubi.create.foundation.utility.VecHelper;
+import net.createmod.catnip.nbt.NBTHelper;
+import net.createmod.catnip.math.VecHelper;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import io.github.fabricators_of_create.porting_lib.transfer.item.RecipeWrapper;
 import io.github.fabricators_of_create.porting_lib.util.EnvExecutor;
+import io.github.fabricators_of_create.porting_lib.util.NBTSerializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -48,10 +48,8 @@ import java.util.UUID;
 
 public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControllerBlockEntity {
 	private UUID entityUUID;
-	private RecipeWrapper wrapper;
 	public MmbCrushingWheelControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
-		wrapper = new RecipeWrapper(inventory);
 	}
 
 	@Override
@@ -73,7 +71,7 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 			return;
 
 		if (level.isClientSide)
-			EnvExecutor.runWhenOn(EnvType.CLIENT, ()-> this::tickAudio);
+			EnvExecutor.runWhenOn(EnvType.CLIENT, ()-> ()-> this.tickAudio());
 
 		float speed = crushingspeed * 4;
 
@@ -123,7 +121,7 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 					boolean changed = false;
 					if (!behaviour.canInsertFromSide(facing))
 						return;
-					for (int slot = 0; slot < inventory.getSlots().size(); slot++) {
+					for (int slot = 0; slot < inventory.getSlotCount(); slot++) {
 						ItemStack stack = inventory.getStackInSlot(slot);
 						if (stack.isEmpty())
 							continue;
@@ -142,7 +140,7 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 			}
 
 			// Eject Items
-			for (int slot = 0; slot < inventory.getSlots().size(); slot++) {
+			for (int slot = 0; slot < inventory.getSlotCount(); slot++) {
 				ItemStack stack = inventory.getStackInSlot(slot);
 				if (stack.isEmpty())
 					continue;
@@ -275,7 +273,7 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 					ItemHelper.addToList(stack, list);
 				}
 			}
-			for (int slot = 0; slot < list.size() && slot + 1 < inventory.getSlots().size(); slot++)
+			for (int slot = 0; slot < list.size() && slot + 1 < inventory.getSlotCount(); slot++)
 				inventory.setStackInSlot(slot + 1, list.get(slot));
 		} else {
 			inventory.clear();
@@ -284,9 +282,9 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 	}
 
 	public Optional<ProcessingRecipe<Container>> findRecipe() {
-		Optional<ProcessingRecipe<Container>> crushingRecipe = AllRecipeTypes.CRUSHING.find(wrapper, level);
+		Optional<ProcessingRecipe<Container>> crushingRecipe = AllRecipeTypes.CRUSHING.find(inventory, level);
 		if (!crushingRecipe.isPresent())
-			crushingRecipe = AllRecipeTypes.MILLING.find(wrapper, level);
+			crushingRecipe = AllRecipeTypes.MILLING.find(inventory, level);
 		return crushingRecipe;
 	}
 
@@ -294,7 +292,7 @@ public class MmbCrushingWheelControllerBlockEntity extends CrushingWheelControll
 	public void write(CompoundTag compound, boolean clientPacket) {
 		if (hasEntity())
 			compound.put("Entity", NbtUtils.createUUID(entityUUID));
-		compound.put("Inventory", inventory.serializeNBT());
+		compound.put("Inventory", NBTSerializer.serializeNBT(inventory));
 		compound.putFloat("Speed", crushingspeed);
 	}
 

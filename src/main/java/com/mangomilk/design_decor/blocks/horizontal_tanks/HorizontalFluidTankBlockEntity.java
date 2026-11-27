@@ -1,15 +1,15 @@
 package com.mangomilk.design_decor.blocks.horizontal_tanks;
 
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
-import com.simibubi.create.content.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import com.simibubi.create.foundation.recipe.RecipeFinder;
-import com.simibubi.create.foundation.utility.Lang;
-import com.simibubi.create.foundation.utility.LangBuilder;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.createmod.catnip.lang.LangBuilder;
 
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import io.github.fabricators_of_create.porting_lib.transfer.fluid.FluidTank;
@@ -279,7 +279,7 @@ public class HorizontalFluidTankBlockEntity extends SmartBlockEntity implements 
 
 
 
-		LangBuilder mb = Lang.translate("generic.unit.millibuckets");
+		LangBuilder mb = CreateLang.translate("generic.unit.millibuckets");
 
 		boolean isEmpty = true;
 		for (int i = 0; i < fluidInventory.getTanks().length; i++) {
@@ -288,16 +288,16 @@ public class HorizontalFluidTankBlockEntity extends SmartBlockEntity implements 
 			if (fluidStack.isEmpty())
 				continue;
 
-			Lang.fluidName(fluidStack)
+			CreateLang.fluidName(fluidStack)
 					.style(ChatFormatting.GRAY)
 					.forGoggles(tooltip, 1);
 
-			Lang.builder()
-					.add(Lang.number(fluidStack.getAmount())
+			CreateLang.builder()
+					.add(CreateLang.number(fluidStack.getAmount())
 							.add(mb)
 							.style(ChatFormatting.DARK_GREEN))
 					.text(ChatFormatting.GRAY, " / ")
-					.add(Lang.number(tank.getCapacity())
+					.add(CreateLang.number(tank.getCapacity())
 							.add(mb)
 							.style(ChatFormatting.DARK_GRAY))
 					.forGoggles(tooltip, 1);
@@ -314,8 +314,8 @@ public class HorizontalFluidTankBlockEntity extends SmartBlockEntity implements 
 		if (!isEmpty)
 			return true;
 
-		Lang.translate("gui.goggles.fluid_container.capacity")
-				.add(Lang.number(getTankSize(0))
+		CreateLang.translate("gui.goggles.fluid_container.capacity")
+				.add(CreateLang.number(getTankSize(0))
 						.add(mb)
 						.style(ChatFormatting.DARK_GREEN))
 				.style(ChatFormatting.DARK_GRAY)

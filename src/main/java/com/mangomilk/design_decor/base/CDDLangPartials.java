@@ -3,11 +3,10 @@ package com.mangomilk.design_decor.base;
 import com.google.common.base.Supplier;
 import com.google.gson.JsonElement;
 import com.mangomilk.design_decor.DesignDecor;
-import com.simibubi.create.foundation.data.LangPartial;
 import com.simibubi.create.foundation.utility.FilesHelper;
-import com.simibubi.create.foundation.utility.Lang;
+import com.simibubi.create.foundation.utility.CreateLang;
 
-public enum CDDLangPartials implements LangPartial {
+public enum CDDLangPartials {
     INTERFACE("UI & Messages");
 
     ;
@@ -30,7 +29,7 @@ public enum CDDLangPartials implements LangPartial {
     }
 
     private JsonElement fromResource() {
-        String fileName = Lang.asId(name());
+        String fileName = CreateLang.asId(name());
         String filepath = "assets/" + DesignDecor.MOD_ID + "/lang/default/" + fileName + ".json";
         JsonElement element = FilesHelper.loadJsonResource(filepath);
         return element;

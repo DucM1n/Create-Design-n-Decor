@@ -6,9 +6,9 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.TagDependentIngredientItem;
-import com.simibubi.create.foundation.utility.Components;
+import net.minecraft.network.chat.Component;
 
-import com.tterrag.registrate.fabric.EnvExecutor;
+import io.github.fabricators_of_create.porting_lib.util.EnvExecutor;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
@@ -48,7 +48,7 @@ import java.util.function.Supplier;
 
 public class CDDCreativeModeTabs {
 	public static final TabInfo BUILDING = register("building", () -> FabricItemGroup.builder()
-			.title(Components.literal(DesignDecor.NAME))
+			.title(Component.literal(DesignDecor.NAME))
 			.icon(() -> CDDBlocks.MOYAI_SIGN.asStack())
 			.displayItems(new RegistrateDisplayItemsGenerator(true, ()->CDDCreativeModeTabs.BUILDING))
 			.build());

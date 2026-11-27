@@ -9,7 +9,7 @@ import com.mangomilk.design_decor.registry.CDDItems;
 import com.mangomilk.design_decor.registry.CDDPartialModels;
 import com.mangomilk.design_decor.registry.CDDSpriteShifts;
 import com.mojang.logging.LogUtils;
-import com.simibubi.create.Create;
+import com.simibubi.create.CreateBuildInfo;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 
 import io.github.fabricators_of_create.porting_lib.util.EnvExecutor;
@@ -26,7 +26,7 @@ public class DesignDecor implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Create addon mod [{}] is loading alongside Create [{}]!", NAME, Create.VERSION);
+		LOGGER.info("Create addon mod [{}] is loading alongside Create [{}]!", NAME, CreateBuildInfo.VERSION);
 		LOGGER.info(EnvExecutor.unsafeRunForDist(
 				() -> () -> "{} is accessing Porting Lib from the client!",
 				() -> () -> "{} is accessing Porting Lib from the server!"
@@ -37,7 +37,7 @@ public class DesignDecor implements ModInitializer {
 //		CDDSoundEvents.register(eventBus);
 		CDDBlockEntities.register();
 		CDDSpriteShifts.init();
-		EnvExecutor.runWhenOn(EnvType.CLIENT, ()-> CDDPartialModels::init);
+		EnvExecutor.runWhenOn(EnvType.CLIENT, ()-> ()-> CDDPartialModels.init());
 		REGISTRATE.register();
 	}
 

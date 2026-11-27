@@ -2,7 +2,7 @@ package com.mangomilk.design_decor.base;
 
 import com.mangomilk.design_decor.DesignDecor;
 
-import com.simibubi.create.foundation.ponder.PonderLocalization;
+import net.createmod.ponder.foundation.registration.PonderLocalization;
 import com.tterrag.registrate.providers.ProviderType;
 
 import io.github.fabricators_of_create.porting_lib.data.ExistingFileHelper;

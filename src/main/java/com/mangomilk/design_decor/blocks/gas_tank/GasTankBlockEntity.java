@@ -1,11 +1,11 @@
 package com.mangomilk.design_decor.blocks.gas_tank;
 
-import com.simibubi.create.content.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.fluid.SmartFluidTank;
-import com.simibubi.create.foundation.utility.Lang;
-import com.simibubi.create.foundation.utility.LangBuilder;
+import com.simibubi.create.foundation.utility.CreateLang;
+import net.createmod.catnip.lang.LangBuilder;
 
 import io.github.fabricators_of_create.porting_lib.fluids.FluidStack;
 import io.github.fabricators_of_create.porting_lib.transfer.fluid.FluidTank;
@@ -93,7 +93,7 @@ public class GasTankBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     @Override
     @SuppressWarnings("removal")
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        LangBuilder mb = Lang.translate("generic.unit.millibuckets");
+        LangBuilder mb = CreateLang.translate("generic.unit.millibuckets");
 
 
         boolean isEmpty = true;
@@ -101,16 +101,16 @@ public class GasTankBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		FluidStack fluidStack = tankInventory.getFluid();
 
-		Lang.fluidName(fluidStack)
+		CreateLang.fluidName(fluidStack)
 				.style(ChatFormatting.GRAY)
 				.forGoggles(tooltip, 1);
 
-		Lang.builder()
-				.add(Lang.number(fluidStack.getAmount())
+		CreateLang.builder()
+				.add(CreateLang.number(fluidStack.getAmount())
 						.add(mb)
 						.style(ChatFormatting.DARK_PURPLE))
 				.text(ChatFormatting.GRAY, " / ")
-				.add(Lang.number(tankInventory.getCapacity())
+				.add(CreateLang.number(tankInventory.getCapacity())
 						.add(mb)
 						.style(ChatFormatting.DARK_GRAY))
 				.forGoggles(tooltip, 1);
@@ -121,8 +121,8 @@ public class GasTankBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         if (!isEmpty)
             return true;
 
-        Lang.translate("gui.goggles.fluid_container.capacity")
-                .add(Lang.number(tankInventory.getCapacity())
+        CreateLang.translate("gui.goggles.fluid_container.capacity")
+                .add(CreateLang.number(tankInventory.getCapacity())
                         .add(mb)
                         .style(ChatFormatting.DARK_PURPLE))
                 .style(ChatFormatting.DARK_GRAY)
