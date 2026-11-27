@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:lime_dye"
+    },
+    "D": {
+      "tag": "design_decor:cogwheel"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "DCD",
+    "DDD"
+  ],
+  "result": {
+    "item": "design_decor:lime_cogwheel",
+    "count": 8
+  }
+}

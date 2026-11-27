@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "item": "create:asurine"
+    },
+    "S": {
+      "tag": "c:iron_plates"
+    }
+  },
+  "pattern": [
+    "AS",
+    "SA"
+  ],
+  "result": {
+    "item": "design_decor:stone_metal",
+    "count": 4
+  }
+}

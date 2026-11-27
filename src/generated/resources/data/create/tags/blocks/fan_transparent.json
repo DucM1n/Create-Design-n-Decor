@@ -1,6 +1,13 @@
 {
-  "replace": false,
   "values": [
-    "design_decor:ornate_grate"
+    "design_decor:ornate_grate",
+    "design_decor:brass_catwalk",
+    "design_decor:andesite_catwalk",
+    "design_decor:zinc_catwalk",
+    "design_decor:copper_catwalk",
+    "design_decor:industrial_catwalk",
+    "design_decor:gold_catwalk",
+    "design_decor:iron_catwalk",
+    "design_decor:netherite_catwalk"
   ]
 }

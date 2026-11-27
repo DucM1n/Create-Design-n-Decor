@@ -1,0 +1,6 @@
+{
+  "parent": "design_decor:block/large_fan/block",
+  "textures": {
+    "1": "design_decor:block/fan_blades/light_gray"
+  }
+}

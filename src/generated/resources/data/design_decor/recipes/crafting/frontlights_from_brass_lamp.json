@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "design_decor:brass_lamp"
+    }
+  ],
+  "result": {
+    "item": "design_decor:brass_frontlight",
+    "count": 4
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:light_blue_dye"
+    },
+    "S": {
+      "tag": "design_decor:large_metal_girder_decor"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "result": {
+    "item": "design_decor:light_blue_large_metal_girder",
+    "count": 8
+  }
+}

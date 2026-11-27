@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "tag": "design_decor:dark_metal_decor"
+  },
+  "result": "design_decor:dark_metal_block_stairs"
+}

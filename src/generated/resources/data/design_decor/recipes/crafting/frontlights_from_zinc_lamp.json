@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "design_decor:zinc_lamp"
+    }
+  ],
+  "result": {
+    "item": "design_decor:zinc_frontlight",
+    "count": 4
+  }
+}

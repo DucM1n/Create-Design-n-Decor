@@ -1,0 +1,20 @@
+{
+  "values": [
+    "design_decor:white_sheet_metal",
+    "design_decor:orange_sheet_metal",
+    "design_decor:magenta_sheet_metal",
+    "design_decor:light_blue_sheet_metal",
+    "design_decor:yellow_sheet_metal",
+    "design_decor:lime_sheet_metal",
+    "design_decor:pink_sheet_metal",
+    "design_decor:gray_sheet_metal",
+    "design_decor:light_gray_sheet_metal",
+    "design_decor:cyan_sheet_metal",
+    "design_decor:purple_sheet_metal",
+    "design_decor:blue_sheet_metal",
+    "design_decor:brown_sheet_metal",
+    "design_decor:green_sheet_metal",
+    "design_decor:red_sheet_metal",
+    "design_decor:black_sheet_metal"
+  ]
+}

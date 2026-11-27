@@ -3,6 +3,7 @@ package com.mangomilk.design_decor;
 import org.slf4j.Logger;
 
 import com.mangomilk.design_decor.base.CDDCreativeModeTabs;
+import com.mangomilk.design_decor.registry.AllMetalTypes;
 import com.mangomilk.design_decor.registry.CDDBlockEntities;
 import com.mangomilk.design_decor.registry.CDDBlocks;
 import com.mangomilk.design_decor.registry.CDDItems;
@@ -31,6 +32,7 @@ public class DesignDecor implements ModInitializer {
 				() -> () -> "{} is accessing Porting Lib from the client!",
 				() -> () -> "{} is accessing Porting Lib from the server!"
 		), NAME);
+		AllMetalTypes.register();
 		CDDBlocks.register();
 		CDDBlocks.DecoTags.init();
 		CDDItems.register();

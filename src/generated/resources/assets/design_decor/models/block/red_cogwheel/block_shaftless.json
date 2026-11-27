@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/cogwheel_shaftless",
+  "textures": {
+    "1_2": "design_decor:block/dark_metal_cogwheel/red",
+    "particle": "design_decor:block/dark_metal_cogwheel/red"
+  }
+}

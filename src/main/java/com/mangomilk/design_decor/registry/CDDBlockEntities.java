@@ -1,10 +1,16 @@
 package com.mangomilk.design_decor.registry;
 
+import com.mangomilk.design_decor.blocks.breaker_switch.BreakerSwitchBE;
+import com.mangomilk.design_decor.blocks.breaker_switch.BreakerSwitchRenderer;
 import com.mangomilk.design_decor.blocks.ceiling_fan.CeilingFanBlockEntity;
 import com.mangomilk.design_decor.blocks.ceiling_fan.CeilingFanRenderer;
 import com.mangomilk.design_decor.blocks.ceiling_fan.CeilingFanVisual;
+import com.mangomilk.design_decor.blocks.cogs.DnDCogwheelRenderer;
+import com.mangomilk.design_decor.blocks.cogs.DnDCogwheelVisual;
 import com.mangomilk.design_decor.blocks.crushing_wheels.MmbCrushingWheelBlockEntity;
 import com.mangomilk.design_decor.blocks.crushing_wheels.MmbCrushingWheelControllerBlockEntity;
+import com.mangomilk.design_decor.blocks.flywheel.FlywheelTypeVisual;
+import com.mangomilk.design_decor.blocks.flywheel.FreeSpinBlock;
 import com.mangomilk.design_decor.blocks.gas_tank.GasTankBlockEntity;
 import com.mangomilk.design_decor.blocks.horizontal_tanks.HorizontalFluidTankBlockEntity;
 import com.mangomilk.design_decor.blocks.industrial_gear.IndustrialGearRenderer;
@@ -14,13 +20,18 @@ import com.mangomilk.design_decor.blocks.millstone.renderer.*;
 import com.mangomilk.design_decor.blocks.stepped_lever.SteppedLeverBlockEntity;
 import com.mangomilk.design_decor.blocks.stepped_lever.SteppedLeverRenderer;
 import com.mangomilk.design_decor.blocks.stepped_lever.SteppedLeverVisual;
+import com.mangomilk.design_decor.blocks.text_plate.TextPlateBE;
+import com.mangomilk.design_decor.blocks.text_plate.TextPlateRenderer;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlockEntity;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelRenderer;
 import com.simibubi.create.content.kinetics.simpleRelays.BracketedKineticBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
 import dev.engine_room.flywheel.lib.model.Models;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.core.Direction;
 
 import static com.mangomilk.design_decor.DesignDecor.REGISTRATE;
@@ -178,6 +189,45 @@ public class CDDBlockEntities {
             .visual(() -> CeilingFanVisual::new, false)
             .validBlocks(CDDBlocks.CEILING_FAN)
             .renderer(() -> CeilingFanRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<TextPlateBE> TEXT_PLATE = REGISTRATE
+            .blockEntity("text_plate", TextPlateBE::new)
+            .renderer(() -> TextPlateRenderer::new)
+            .validBlock(CDDAdditions.TEXT_PLATE)
+            .register();
+
+    public static final BlockEntityEntry<BreakerSwitchBE> BREAKER_SWITCH = REGISTRATE
+            .blockEntity("breaker_switch", BreakerSwitchBE::new)
+            .validBlocks(CDDBlocks.BREAKER_SWITCH)
+            .renderer(() -> BreakerSwitchRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<BracketedKineticBlockEntity> COLORED_COGWHEELS = REGISTRATE
+            .blockEntity("colored_cogwheels", BracketedKineticBlockEntity::new)
+            .visual(() -> DnDCogwheelVisual::create, false)
+            .validBlocks(CDDAdditions.allCogwheels())
+            .renderer(() -> DnDCogwheelRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<FlywheelBlockEntity> COLORED_FLYWHEELS = REGISTRATE
+            .blockEntity("colored_flywheels", FlywheelBlockEntity::new)
+            .visual(() -> (context, blockEntity, partialTick) -> {
+                var block = blockEntity.getBlockState().getBlock();
+                PartialModel model = CDDPartialModels.LARGE_FAN;
+                if (block instanceof FreeSpinBlock freeSpinBlock) {
+                    if (freeSpinBlock.type == FreeSpinBlock.Type.LARGE_FAN) {
+                        model = freeSpinBlock.color == null
+                                ? CDDPartialModels.LARGE_FAN
+                                : CDDPartialModels.DYED_LARGE_FANS.get(freeSpinBlock.color);
+                    } else if (freeSpinBlock.color != null) {
+                        model = CDDPartialModels.DYED_FLYWHEELS.get(freeSpinBlock.color);
+                    }
+                }
+                return new FlywheelTypeVisual(model, context, blockEntity, partialTick);
+            }, false)
+            .validBlocks(CDDAdditions.allFlywheels())
+            .renderer(() -> FlywheelRenderer::new)
             .register();
 
     public static void register() {}

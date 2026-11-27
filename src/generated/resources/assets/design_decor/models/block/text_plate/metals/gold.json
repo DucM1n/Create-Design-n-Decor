@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/text_plate/model",
+  "textures": {
+    "0": "design_decor:block/text_plates/gold",
+    "particle": "design_decor:block/text_plates/gold"
+  }
+}

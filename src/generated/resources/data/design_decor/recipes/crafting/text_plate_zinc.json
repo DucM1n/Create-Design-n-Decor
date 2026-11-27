@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:zinc_ingots"
+    },
+    {
+      "tag": "c:zinc_nuggets"
+    },
+    {
+      "tag": "c:zinc_nuggets"
+    },
+    {
+      "tag": "c:zinc_ingots"
+    }
+  ],
+  "result": {
+    "item": "design_decor:text_plate",
+    "count": 4
+  }
+}

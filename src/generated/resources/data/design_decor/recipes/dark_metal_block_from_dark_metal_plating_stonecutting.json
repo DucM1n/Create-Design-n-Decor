@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "design_decor:dark_metal_plating"
+  },
+  "result": "design_decor:dark_metal_block"
+}

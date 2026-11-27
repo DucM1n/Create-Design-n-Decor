@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:orange_dye"
+    },
+    "S": {
+      "tag": "design_decor:stone_metal_decor"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "result": {
+    "item": "design_decor:orange_stone_metal",
+    "count": 8
+  }
+}

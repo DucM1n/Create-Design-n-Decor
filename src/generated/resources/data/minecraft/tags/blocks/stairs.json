@@ -1,5 +1,4 @@
 {
-  "replace": false,
   "values": [
     "design_decor:black_metal_plate_stairs",
     "design_decor:white_metal_plate_stairs",
@@ -62,6 +61,10 @@
     "design_decor:ochrum_castel_tile_stairs",
     "design_decor:scoria_castel_tile_stairs",
     "design_decor:scorchia_castel_tile_stairs",
-    "design_decor:veridium_castel_tile_stairs"
+    "design_decor:veridium_castel_tile_stairs",
+    "design_decor:dark_metal_block_slab",
+    "design_decor:dark_metal_block_stairs",
+    "design_decor:dark_metal_brick_slab",
+    "design_decor:dark_metal_brick_stairs"
   ]
 }

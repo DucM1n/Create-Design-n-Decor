@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/text_plate/model_double",
+  "textures": {
+    "0": "design_decor:block/text_plates/brass",
+    "particle": "design_decor:block/text_plates/brass"
+  }
+}

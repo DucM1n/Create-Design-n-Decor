@@ -1,0 +1,21 @@
+{
+  "values": [
+    "design_decor:dark_metal_block",
+    "design_decor:white_dark_metal_block",
+    "design_decor:orange_dark_metal_block",
+    "design_decor:magenta_dark_metal_block",
+    "design_decor:light_blue_dark_metal_block",
+    "design_decor:yellow_dark_metal_block",
+    "design_decor:lime_dark_metal_block",
+    "design_decor:pink_dark_metal_block",
+    "design_decor:gray_dark_metal_block",
+    "design_decor:light_gray_dark_metal_block",
+    "design_decor:cyan_dark_metal_block",
+    "design_decor:purple_dark_metal_block",
+    "design_decor:blue_dark_metal_block",
+    "design_decor:brown_dark_metal_block",
+    "design_decor:green_dark_metal_block",
+    "design_decor:red_dark_metal_block",
+    "design_decor:black_dark_metal_block"
+  ]
+}

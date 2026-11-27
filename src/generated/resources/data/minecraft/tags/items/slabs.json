@@ -1,5 +1,4 @@
 {
-  "replace": false,
   "values": [
     "design_decor:granite_castel_brick_slab",
     "design_decor:diorite_castel_brick_slab",
@@ -28,6 +27,8 @@
     "design_decor:ochrum_castel_tile_slab",
     "design_decor:scoria_castel_tile_slab",
     "design_decor:scorchia_castel_tile_slab",
-    "design_decor:veridium_castel_tile_slab"
+    "design_decor:veridium_castel_tile_slab",
+    "design_decor:dark_metal_block_slab",
+    "design_decor:dark_metal_brick_slab"
   ]
 }

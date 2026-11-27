@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/bolt_base/flat/bolt_90",
+  "textures": {
+    "0": "design_decor:block/bolts/andesite",
+    "particle": "design_decor:block/bolts/andesite"
+  }
+}

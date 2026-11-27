@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/flywheel/item",
+  "textures": {
+    "0": "design_decor:block/flywheels/green",
+    "particle": "design_decor:block/flywheels/green"
+  }
+}

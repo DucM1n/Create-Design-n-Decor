@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:iron_plates"
+    },
+    "N": {
+      "tag": "c:iron_nuggets"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "pattern": [
+    "NDN",
+    "DSD",
+    "NDN"
+  ],
+  "result": {
+    "item": "design_decor:large_fan"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "design_decor:block/dark_metal_block_slab"
+    },
+    "type=double": {
+      "model": "design_decor:block/dark_metal_block"
+    },
+    "type=top": {
+      "model": "design_decor:block/dark_metal_block_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 4,
+  "ingredient": {
+    "tag": "c:gold_ingots"
+  },
+  "result": "design_decor:gold_catwalk"
+}

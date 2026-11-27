@@ -26,10 +26,7 @@ import com.mangomilk.design_decor.blocks.TagBoilerBlock;
 import com.mangomilk.design_decor.blocks.VerticalCtBehavior;
 import com.mangomilk.design_decor.blocks.WoodSupportBlock;
 import com.mangomilk.design_decor.blocks.breaker_switch.BreakerSwitchBlock;
-import com.mangomilk.design_decor.blocks.breaker_switch.LeverGenerator;
 import com.mangomilk.design_decor.blocks.catwalks.CatwalkBlock;
-import com.mangomilk.design_decor.blocks.catwalks.CatwalkCTBehaviour;
-import com.mangomilk.design_decor.blocks.catwalks.CatwalkGenerator;
 import com.mangomilk.design_decor.blocks.ceiling_fan.CeilingFanBlock;
 import com.mangomilk.design_decor.blocks.chain.LargeChain;
 import com.mangomilk.design_decor.blocks.chain.TagDependentLargeChain;
@@ -118,40 +115,9 @@ public class CDDBlocks {
     }
 
     //LAMPS
-    public static final BlockEntry<LampBlock> BRASS_LAMP = REGISTRATE.block("brass_lamp", LampBlock::new)
-            .initialProperties(SharedProperties::copperMetal)
-            .properties(BlockBehaviour.Properties::noOcclusion)
-            .properties(p->p.lightLevel(s -> 15))
-            .transform(pickaxeOnly())
-            .addLayer(() -> RenderType::cutoutMipped)
-            .blockstate(BlockStateGen.directionalBlockProvider(false))
-            .item()
-            .build()
-            .lang("Brass Lamp")
-            .register();
-
-    public static final BlockEntry<LampBlock> COPPER_LAMP = REGISTRATE.block("copper_lamp", LampBlock::new)
-            .initialProperties(SharedProperties::copperMetal)
-            .properties(BlockBehaviour.Properties::noOcclusion)
-            .properties(p->p.lightLevel(s -> 15))
-            .transform(pickaxeOnly())
-            .addLayer(() -> RenderType::cutoutMipped)
-            .blockstate(BlockStateGen.directionalBlockProvider(false))
-            .item()
-            .build()
-            .lang("Copper Lamp")
-            .register();
-    public static final BlockEntry<LampBlock> ZINC_LAMP = REGISTRATE.block("zinc_lamp", LampBlock::new)
-            .initialProperties(SharedProperties::copperMetal)
-            .properties(BlockBehaviour.Properties::noOcclusion)
-            .properties(p->p.lightLevel(s -> 15))
-            .transform(pickaxeOnly())
-            .addLayer(() -> RenderType::cutoutMipped)
-            .blockstate(BlockStateGen.directionalBlockProvider(false))
-            .item()
-            .build()
-            .lang("Zinc Lamp")
-            .register();
+    public static final BlockEntry<LampBlock> BRASS_LAMP = CDDAdditions.registerLamp(AllMetalTypes.BRASS);
+    public static final BlockEntry<LampBlock> COPPER_LAMP = CDDAdditions.registerLamp(AllMetalTypes.COPPER);
+    public static final BlockEntry<LampBlock> ZINC_LAMP = CDDAdditions.registerLamp(AllMetalTypes.ZINC);
 
 
 public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_screw", ScrewBlock::new)
@@ -1476,62 +1442,10 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .register();
 
 
-    public static final BlockEntry<CatwalkBlock> IRON_CATWALK =
-            REGISTRATE.block("iron_catwalk", CatwalkBlock::new)
-                    .initialProperties(SharedProperties::copperMetal)
-                    .onRegister(connectedTextures(() -> new CatwalkCTBehaviour(CDDSpriteShifts.IRON_CATWALK)))
-                    .onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, CDDSpriteShifts.IRON_CATWALK)))
-                    .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate(new CatwalkGenerator()::generate)
-                    .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
-                    .transform(pickaxeOnly())
-                    .simpleItem()
-                    .lang("Iron Catwalk")
-                    .register();
-    public static final BlockEntry<CatwalkBlock> BRASS_CATWALK =
-            REGISTRATE.block("brass_catwalk", CatwalkBlock::new)
-                    .initialProperties(SharedProperties::copperMetal)
-                    .onRegister(connectedTextures(() -> new CatwalkCTBehaviour(CDDSpriteShifts.BRASS_CATWALK)))
-                    .onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, CDDSpriteShifts.BRASS_CATWALK)))
-                    .properties(p -> p.sound(SoundType.COPPER))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate(new CatwalkGenerator()::generate)
-                    .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
-                    .transform(pickaxeOnly())
-                    .simpleItem()
-                    .lang("Brass Catwalk")
-                    .register();
-    public static final BlockEntry<CatwalkBlock> ZINC_CATWALK =
-            REGISTRATE.block("zinc_catwalk", CatwalkBlock::new)
-                    .initialProperties(SharedProperties::copperMetal)
-                    .onRegister(connectedTextures(() -> new CatwalkCTBehaviour(CDDSpriteShifts.ZINC_CATWALK)))
-                    .onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, CDDSpriteShifts.ZINC_CATWALK)))
-                    .properties(p -> p.sound(SoundType.COPPER))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate(new CatwalkGenerator()::generate)
-                    .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
-                    .transform(pickaxeOnly())
-                    .simpleItem()
-                    .lang("Zinc Catwalk")
-                    .register();
-    public static final BlockEntry<CatwalkBlock> COPPER_CATWALK =
-            REGISTRATE.block("copper_catwalk", CatwalkBlock::new)
-                    .initialProperties(SharedProperties::copperMetal)
-                    .onRegister(connectedTextures(() -> new CatwalkCTBehaviour(CDDSpriteShifts.COPPER_CATWALK)))
-                    .onRegister(casingConnectivity((block, cc) -> cc.makeCasing(block, CDDSpriteShifts.COPPER_CATWALK)))
-                    .properties(p -> p.sound(SoundType.COPPER))
-                    .properties(BlockBehaviour.Properties::noOcclusion)
-                    .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate(new CatwalkGenerator()::generate)
-                    .properties(BlockBehaviour.Properties::requiresCorrectToolForDrops)
-                    .transform(pickaxeOnly())
-                    .simpleItem()
-                    .lang("Copper Catwalk")
-                    .register();
+    public static final BlockEntry<CatwalkBlock> IRON_CATWALK = CDDAdditions.registerCatwalk(AllMetalTypes.IRON);
+    public static final BlockEntry<CatwalkBlock> BRASS_CATWALK = CDDAdditions.registerCatwalk(AllMetalTypes.BRASS);
+    public static final BlockEntry<CatwalkBlock> ZINC_CATWALK = CDDAdditions.registerCatwalk(AllMetalTypes.ZINC);
+    public static final BlockEntry<CatwalkBlock> COPPER_CATWALK = CDDAdditions.registerCatwalk(AllMetalTypes.COPPER);
 
     public static final BlockEntry<RailingBlock> IRON_RAILING =
             REGISTRATE.block("iron_railing", RailingBlock::new)
@@ -1603,9 +1517,8 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .initialProperties(() -> Blocks.LEVER)
                     .transform(axeOrPickaxe())
                     .addLayer(() -> RenderType::cutoutMipped)
-                    .blockstate(new LeverGenerator()::generate)
+                    .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
                     .onRegister(ItemUseOverrides::addBlock)
-
                     .item()
                     .transform(customItemModel())
                     .register();
@@ -1829,6 +1742,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
                     .tag(BlockTags.CLIMBABLE)
                     .lang("Large Netherite Chain")
                     .item()
+                    .properties(Item.Properties::fireResistant)
                     .build()
                     .register();
     public static final BlockEntry<TagDependentLargeChain> LARGE_NETHERSTEEL_CHAIN =
@@ -2425,5 +2339,7 @@ public static final BlockEntry<ScrewBlock> ZINC_SCREW = REGISTRATE.block("zinc_s
     private static boolean never(BlockState p_235436_0_, BlockGetter p_235436_1_, BlockPos p_235436_2_) {
         return false;
     }
-    public static void register() {}
+    public static void register() {
+        CDDAdditions.register();
+    }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:blue_dye"
+    },
+    "D": {
+      "tag": "design_decor:industrial_cogwheels"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "DCD",
+    "DDD"
+  ],
+  "result": {
+    "item": "design_decor:blue_industrial_cogwheel",
+    "count": 8
+  }
+}

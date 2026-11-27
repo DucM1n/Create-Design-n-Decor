@@ -51,15 +51,15 @@ public class CDDShapes {
 
 
 
-    private static CDDShapes.Builder shape(VoxelShape shape) {
+    public static CDDShapes.Builder shape(VoxelShape shape) {
         return new CDDShapes.Builder(shape);
     }
 
-    private static CDDShapes.Builder shape(double x1, double y1, double z1, double x2, double y2, double z2) {
+    public static CDDShapes.Builder shape(double x1, double y1, double z1, double x2, double y2, double z2) {
         return shape(cuboid(x1, y1, z1, x2, y2, z2));
     }
 
-    private static VoxelShape cuboid(double x1, double y1, double z1, double x2, double y2, double z2) {
+    public static VoxelShape cuboid(double x1, double y1, double z1, double x2, double y2, double z2) {
         return Block.box(x1, y1, z1, x2, y2, z2);
     }
 

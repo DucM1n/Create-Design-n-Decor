@@ -1,0 +1,10 @@
+{
+  "parent": "design_decor:block/catwalks/block_8",
+  "textures": {
+    "0": "design_decor:block/catwalks/gold_catwalk",
+    "1": "design_decor:block/catwalks/gold_catwalk_bottom",
+    "2": "design_decor:block/catwalks/gold_catwalk_side",
+    "3": "design_decor:block/catwalks/gold_catwalk_inner",
+    "particle": "design_decor:block/catwalks/gold_catwalk"
+  }
+}

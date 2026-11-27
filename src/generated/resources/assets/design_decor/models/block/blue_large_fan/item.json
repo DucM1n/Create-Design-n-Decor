@@ -1,0 +1,6 @@
+{
+  "parent": "design_decor:block/large_fan/item",
+  "textures": {
+    "1": "design_decor:block/fan_blades/blue"
+  }
+}

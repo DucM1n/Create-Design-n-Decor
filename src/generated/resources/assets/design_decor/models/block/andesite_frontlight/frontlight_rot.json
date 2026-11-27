@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/frontlight/frontlight_rot",
+  "textures": {
+    "0": "design_decor:block/frontlight/andesite",
+    "particle": "design_decor:block/frontlight/andesite"
+  }
+}

@@ -69,6 +69,22 @@ public class CDDSpriteShifts {
         return getCT(AllCTTypes.OMNIDIRECTIONAL, name);
     }
 
+    public static CTSpriteShiftEntry omniCT(String name) {
+        return getCT(AllCTTypes.OMNIDIRECTIONAL, name);
+    }
+
+    public static CTSpriteShiftEntry horizontalKryppersCT(String name) {
+        return getCT(AllCTTypes.HORIZONTAL_KRYPPERS, name);
+    }
+
+    public static CTSpriteShiftEntry verticalCT(String name) {
+        return getCT(AllCTTypes.VERTICAL, name);
+    }
+
+    public static CTSpriteShiftEntry rectangleCT(String name) {
+        return getCT(AllCTTypes.RECTANGLE, name);
+    }
+
     private static CTSpriteShiftEntry horizontal(String name) {
         return getCT(AllCTTypes.HORIZONTAL, name);
     }

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,powered=false": {
+      "model": "design_decor:block/netherite_lamp"
+    },
+    "lit=false,powered=true": {
+      "model": "design_decor:block/netherite_lamp"
+    },
+    "lit=true,powered=false": {
+      "model": "design_decor:block/netherite_lamp_lit"
+    },
+    "lit=true,powered=true": {
+      "model": "design_decor:block/netherite_lamp_lit"
+    }
+  }
+}

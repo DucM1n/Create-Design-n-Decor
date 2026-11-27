@@ -1,6 +1,7 @@
 {
-  "replace": false,
   "values": [
-    "design_decor:stepped_lever"
+    "design_decor:stepped_lever",
+    "design_decor:text_plate",
+    "design_decor:breaker_switch"
   ]
 }

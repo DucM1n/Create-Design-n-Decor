@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "design_decor:block/copper_floor"
+    "all": "design_decor:block/copper/copper_floor"
   }
 }

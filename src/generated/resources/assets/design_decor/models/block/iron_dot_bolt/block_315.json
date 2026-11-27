@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/bolt_base/dot/bolt_315",
+  "textures": {
+    "0": "design_decor:block/bolts/iron",
+    "particle": "design_decor:block/bolts/iron"
+  }
+}

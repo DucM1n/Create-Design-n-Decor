@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:pink_dye"
+    },
+    "S": {
+      "tag": "design_decor:large_metal_girder_decor"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "result": {
+    "item": "design_decor:pink_large_metal_girder",
+    "count": 8
+  }
+}

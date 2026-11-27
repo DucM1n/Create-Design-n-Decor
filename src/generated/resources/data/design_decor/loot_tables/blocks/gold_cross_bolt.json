@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "design_decor:gold_cross_bolt"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "design_decor:blocks/gold_cross_bolt"
+}

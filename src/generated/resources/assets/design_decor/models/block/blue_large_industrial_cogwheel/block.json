@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/air",
+  "textures": {
+    "particle": "design_decor:block/large_girders/blue"
+  }
+}

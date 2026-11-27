@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/industrial_cogwheel/block_shaftless",
+  "textures": {
+    "1_2": "design_decor:block/industrial_cogwheel/cyan",
+    "particle": "design_decor:block/large_girders/cyan"
+  }
+}

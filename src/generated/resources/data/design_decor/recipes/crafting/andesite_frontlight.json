@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": {
+      "tag": "c:stone"
+    },
+    "G": [
+      {
+        "item": "minecraft:glowstone_dust"
+      },
+      {
+        "item": "minecraft:prismarine_crystals"
+      },
+      {
+        "item": "minecraft:blaze_rod"
+      }
+    ],
+    "M": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "pattern": [
+    "GM",
+    "MB"
+  ],
+  "result": {
+    "item": "design_decor:andesite_frontlight",
+    "count": 4
+  }
+}

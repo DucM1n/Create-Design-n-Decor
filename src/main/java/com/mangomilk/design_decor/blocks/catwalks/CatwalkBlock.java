@@ -1,10 +1,5 @@
 package com.mangomilk.design_decor.blocks.catwalks;
 
-import com.mangomilk.design_decor.blocks.BoilerBlock;
-//import com.mangomilk.design_decor.blocks.large_boiler.brass.BrassLargeBoilerBlock;
-import com.mangomilk.design_decor.registry.CDDShapes;
-import com.simibubi.create.AllBlocks;
-import com.simibubi.create.content.decoration.copycat.CopycatPanelBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.createmod.catnip.placement.IPlacementHelper;
 import net.createmod.catnip.placement.PlacementHelpers;
@@ -12,6 +7,7 @@ import net.createmod.catnip.placement.PlacementOffset;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,83 +18,125 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Predicate;
 
 public class CatwalkBlock extends Block implements IWrenchable, SimpleWaterloggedBlock {
-
-
-    public static final BooleanProperty DOWN = BooleanProperty.create("turned_on");
+    public static final IntegerProperty LAYER = IntegerProperty.create("layer", 1, 8);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-
     private static final int placementHelperId = PlacementHelpers.register(new PlacementHelper());
-    public CatwalkBlock(Properties p_49795_) {
-        super(p_49795_);
-        this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(DOWN, false));
-    }
 
-
-    public VoxelShape getShape(BlockState state, BlockGetter p_54562_, BlockPos p_54563_, CollisionContext p_54564_) {
-       if(state.getValue(DOWN))
-           return CDDShapes.CATWALK_DOWN;
-
-       return CDDShapes.CATWALK;
-    }
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> p_55125_) {
-        p_55125_.add(DOWN,WATERLOGGED);
-    }
-
-    @Override
-    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-        InteractionResult onWrenched = IWrenchable.super.onWrenched(state, context);
-        if (!onWrenched.consumesAction())
-            return onWrenched;
-        boolean isOn = state.getValue(DOWN);
-
-        context.getLevel().setBlock(context.getClickedPos(),state.setValue(DOWN,!state.getValue(DOWN)),2);
-
-        IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
-
-
-        return onWrenched;
-    }
-    @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand,
-                                 BlockHitResult ray) {
-
-        if (!player.isShiftKeyDown() && player.mayBuild()) {
-            ItemStack heldItem = player.getItemInHand(hand);
-            IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
-            if (placementHelper.matchesItem(heldItem)) {
-                placementHelper.getOffset(player, world, state, pos, ray)
-                        .placeInWorld(world, (BlockItem) heldItem.getItem(), player, hand, ray);
-                return InteractionResult.SUCCESS;
-            }
+    public static final VoxelShape[] SHAPES = new VoxelShape[8];
+    static {
+        for (int i = 0; i < 8; i++) {
+            SHAPES[i] = Block.box(0, (i + 1) * 2 - 3, 0, 16, (i + 1) * 2, 16);
         }
-
-        return super.use(state, world, pos, player, hand, ray);
     }
+
+    public CatwalkBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false).setValue(LAYER, 8));
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        ItemStack stack = player.getItemInHand(hand);
+        IPlacementHelper placementHelper = PlacementHelpers.get(placementHelperId);
+        if (!player.isShiftKeyDown() && player.mayBuild() && placementHelper.matchesItem(stack)) {
+            placementHelper.getOffset(player, level, state, pos, hitResult)
+                    .placeInWorld(level, (BlockItem) stack.getItem(), player, hand, hitResult);
+            return InteractionResult.SUCCESS;
+        }
+        return super.use(state, level, pos, player, hand, hitResult);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPES[state.getValue(LAYER) - 1];
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder.add(LAYER, WATERLOGGED));
+    }
+
+    @Override
+    public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
+        return IWrenchable.super.updateAfterWrenched(newState, context).setValue(LAYER, ((newState.getValue(LAYER)) % 8) + 1);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
+        var list = new ArrayList<VoxelShape>();
+        super.getOcclusionShape(state, level, pos).forAllBoxes((minX, minY, minZ, maxX, maxY, maxZ) ->
+                list.add(Shapes.box(Math.max(minX, 0.0), Math.max(minY, 0.0), Math.max(minZ, 0.0),
+                        Math.min(maxX, 1.0), Math.min(maxY, 1.0), Math.min(maxZ, 1.0))));
+        return list.stream().reduce((a, b) -> Shapes.join(a, b, BooleanOp.OR)).orElse(Shapes.empty()).optimize();
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        var level = ctx.getLevel();
+        var pos = ctx.getClickedPos();
+        FluidState fluidstate = level.getFluidState(pos);
+        boolean flag = fluidstate.getType() == Fluids.WATER;
+        var state = defaultBlockState().setValue(WATERLOGGED, flag);
+
+        var face = ctx.getClickedFace();
+        if (face == Direction.DOWN) return state;
+        if (face == Direction.UP) return state.setValue(LAYER, 1);
+        var adjState = level.getBlockState(pos.relative(face.getOpposite()));
+        if (adjState.hasProperty(LAYER)) return state.setValue(LAYER, adjState.getValue(LAYER));
+        return state.setValue(LAYER, Mth.clamp(Math.round(((float) ctx.getClickLocation().y - pos.getY()) * 8f + 0.5f), 1, 8));
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public boolean skipRendering(BlockState state, BlockState otherState, Direction side) {
+        var self = otherState.is(this);
+        return (self && state.getValue(LAYER).equals(otherState.getValue(LAYER)) && side.getAxis().isHorizontal()) ||
+                (self && side == Direction.DOWN && state.getValue(LAYER) == 1 && otherState.getValue(LAYER) == 8) ||
+                super.skipRendering(state, otherState, side);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
+        if (state.getValue(WATERLOGGED)) level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        return super.updateShape(state, facing, facingState, level, pos, facingPos);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
     @MethodsReturnNonnullByDefault
     private static class PlacementHelper implements IPlacementHelper {
         @Override
         public Predicate<ItemStack> getItemPredicate() {
-            return i -> i.getItem() instanceof BlockItem
-                    && ((BlockItem) i.getItem()).getBlock() instanceof CatwalkBlock;
+            return i -> i.getItem() instanceof BlockItem b && b.getBlock() instanceof CatwalkBlock;
         }
 
         @Override
@@ -107,56 +145,11 @@ public class CatwalkBlock extends Block implements IWrenchable, SimpleWaterlogge
         }
 
         @Override
-        public PlacementOffset getOffset(Player player, Level world, BlockState state, BlockPos pos,
-                                         BlockHitResult ray) {
+        public PlacementOffset getOffset(Player player, Level world, BlockState state, BlockPos pos, BlockHitResult ray) {
             List<Direction> directions = IPlacementHelper.orderedByDistanceExceptAxis(pos, ray.getLocation(),
-                    Direction.UP
-                            .getAxis());
-//                    dir -> world.getBlockState(pos.relative(dir))
-//							.
-//                            .isReplaceable());
-
-            boolean down = state.getValue(DOWN);
-
-
-            if (directions.isEmpty())
-                return PlacementOffset.fail();
-            else {
-                return PlacementOffset.success(pos.relative(directions.get(0)),
-                        s -> s.setValue(DOWN,down));
-            }
+                    Direction.Axis.Y, dir -> world.getBlockState(pos.relative(dir)).canBeReplaced());
+            if (directions.isEmpty()) return PlacementOffset.fail();
+            return PlacementOffset.success(pos.relative(directions.get(0)), s -> s.setValue(LAYER, state.getValue(LAYER)));
         }
     }
-    //////
-    @Override
-    public FluidState getFluidState(BlockState p_51475_) {
-        return p_51475_.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(p_51475_);
-    }
-    @Override
-    public BlockState updateShape(BlockState p_51461_, Direction p_51462_, BlockState p_51463_, LevelAccessor p_51464_, BlockPos p_51465_, BlockPos p_51466_) {
-        if (p_51461_.getValue(WATERLOGGED)) {
-            p_51464_.scheduleTick(p_51465_, Fluids.WATER, Fluids.WATER.getTickDelay(p_51464_));
-        }
-
-        return super.updateShape(p_51461_, p_51462_, p_51463_, p_51464_, p_51465_, p_51466_);
-    }
-    @Nullable
-    public BlockState getStateForPlacement(BlockPlaceContext p_58126_) {
-        FluidState fluidstate = p_58126_.getLevel().getFluidState(p_58126_.getClickedPos());
-        boolean flag = fluidstate.getType() == Fluids.WATER;
-
-        BlockState blockstate = this.defaultBlockState();
-        LevelReader levelreader = p_58126_.getLevel();
-        BlockPos blockpos = p_58126_.getClickedPos();
-        Direction[] adirection = p_58126_.getNearestLookingDirections();
-
-        for(Direction direction : adirection) {
-            Direction direction1 = direction.getOpposite();
-            blockstate = blockstate.setValue(WATERLOGGED, flag);
-            return blockstate;
-        }
-
-        return Objects.requireNonNull(super.getStateForPlacement(p_58126_)).setValue(WATERLOGGED, flag);
-    }
-
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:light_blue_dye"
+    },
+    "S": {
+      "tag": "design_decor:dark_metal_plating_decor"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SDS",
+    "SSS"
+  ],
+  "result": {
+    "item": "design_decor:light_blue_dark_metal_plating",
+    "count": 8
+  }
+}

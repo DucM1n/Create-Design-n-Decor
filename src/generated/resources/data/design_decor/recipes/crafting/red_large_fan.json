@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:red_dye"
+    },
+    "D": {
+      "tag": "design_decor:large_fans"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "DCD",
+    "DDD"
+  ],
+  "result": {
+    "item": "design_decor:red_large_fan",
+    "count": 8
+  }
+}

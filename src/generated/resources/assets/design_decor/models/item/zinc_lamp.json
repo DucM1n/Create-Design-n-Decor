@@ -1,3 +1,6 @@
 {
-  "parent": "design_decor:block/zinc_lamp"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "design_decor:block/lamps/zinc_lit"
+  }
 }

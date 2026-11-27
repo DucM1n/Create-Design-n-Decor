@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "design_decor:gold_lamp"
+    }
+  ],
+  "result": {
+    "item": "design_decor:gold_frontlight",
+    "count": 4
+  }
+}

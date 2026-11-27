@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 4,
+  "ingredient": {
+    "tag": "c:netherite_ingots"
+  },
+  "result": "design_decor:netherite_dash_bolt"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/frontlight/frontlight_nb_top_rot",
+  "textures": {
+    "0": "design_decor:block/frontlight/industrial",
+    "particle": "design_decor:block/frontlight/industrial"
+  }
+}

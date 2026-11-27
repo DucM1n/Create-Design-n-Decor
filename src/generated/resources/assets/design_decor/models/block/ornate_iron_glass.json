@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "design_decor:block/palettes/ornate_iron_glass_end",
+    "side": "design_decor:block/palettes/ornate_iron_glass"
+  }
+}

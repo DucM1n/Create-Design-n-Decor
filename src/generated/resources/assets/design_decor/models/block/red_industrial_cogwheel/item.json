@@ -1,0 +1,7 @@
+{
+  "parent": "design_decor:block/industrial_cogwheel/item",
+  "textures": {
+    "1_2": "design_decor:block/industrial_cogwheel/red",
+    "particle": "design_decor:block/large_girders/red"
+  }
+}
